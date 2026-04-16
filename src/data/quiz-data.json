@@ -184,98 +184,98 @@
       "category": "practical-usage",
       "title": "OpenAI Prompt Engineering Guide",
       "url": "https://platform.openai.com/docs/guides/prompt-engineering",
-      "description": "Strategies and tactics for getting better results from LLMs through effective prompt design.",
+      "description": "Strategies and tactics for getting better results from LLMs — the foundation of effective AI-assisted data science work.",
       "priority": 1
     },
     {
       "category": "practical-usage",
-      "title": "Google Machine Learning Crash Course",
-      "url": "https://developers.google.com/machine-learning/crash-course",
-      "description": "A practical introduction to ML fundamentals with hands-on exercises — useful for grounding AI-assisted workflows.",
+      "title": "Anthropic Prompt Engineering Interactive Tutorial",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "description": "Hands-on tutorial covering advanced prompting techniques like chain-of-thought, structured outputs, and role prompting.",
       "priority": 2
     },
     {
       "category": "practical-usage",
       "title": "Chip Huyen — Building LLM Applications for Production",
       "url": "https://huyenchip.com/2023/04/11/llm-engineering.html",
-      "description": "Practical guidance on when and how to use LLMs effectively in production data workflows.",
+      "description": "Practical guidance on when and how to use LLMs effectively in production data workflows — including cost, latency, and reliability tradeoffs.",
       "priority": 3
     },
     {
       "category": "ds-specific-ai",
-      "title": "Scikit-learn Model Evaluation Guide",
-      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
-      "description": "Comprehensive reference for evaluation metrics, cross-validation strategies, and common pitfalls.",
+      "title": "Snowflake Cortex AI Documentation",
+      "url": "https://docs.snowflake.com/en/guides-overview-ai-features",
+      "description": "Reference for Snowflake's Cortex AI functions — LLM inference, embeddings, sentiment analysis, and AI-powered analytics directly in your data warehouse.",
       "priority": 1
     },
     {
       "category": "ds-specific-ai",
-      "title": "Feature Engineering for Machine Learning (Coursera)",
-      "url": "https://www.coursera.org/learn/feature-engineering",
-      "description": "Structured course on feature engineering techniques — helps contextualize AI-suggested features.",
+      "title": "Google — Evaluating LLM-Based Systems",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview",
+      "description": "Framework for evaluating AI-generated outputs — covers metrics, bias detection, and validation strategies for LLM-augmented data science workflows.",
       "priority": 2
     },
     {
       "category": "ds-specific-ai",
-      "title": "Snowflake Cortex ML Functions Documentation",
-      "url": "https://docs.snowflake.com/en/guides-overview-ml-functions",
-      "description": "Reference for Snowflake's built-in ML capabilities for anomaly detection, forecasting, and classification.",
+      "title": "Simon Willison — AI-Assisted Data Analysis Patterns",
+      "url": "https://simonwillison.net/tags/ai-assisted-programming/",
+      "description": "Curated collection of real-world patterns for using AI tools in data analysis — when to trust, when to verify, and how to validate AI-generated code and insights.",
       "priority": 3
     },
     {
       "category": "ds-specific-ai",
-      "title": "Practical Guide to Data Cleaning",
-      "url": "https://developers.google.com/machine-learning/data-prep",
-      "description": "Google's guide to data preparation and cleaning — helps evaluate AI-assisted data quality recommendations.",
+      "title": "Guardrails AI — Validating LLM Outputs",
+      "url": "https://www.guardrailsai.com/docs",
+      "description": "Framework for adding validation, type-checking, and quality constraints to AI-generated outputs in data pipelines.",
       "priority": 4
-    },
-    {
-      "category": "ethics-governance",
-      "title": "Microsoft Responsible AI Resources",
-      "url": "https://www.microsoft.com/en-us/ai/responsible-ai",
-      "description": "Framework and tools for developing AI systems responsibly, including fairness assessments and impact evaluations.",
-      "priority": 1
-    },
-    {
-      "category": "ethics-governance",
-      "title": "Google Responsible AI Practices",
-      "url": "https://ai.google/responsibility/responsible-ai-practices/",
-      "description": "Practical recommendations for designing and building AI systems with fairness, interpretability, and safety in mind.",
-      "priority": 2
     },
     {
       "category": "ethics-governance",
       "title": "NIST AI Risk Management Framework",
       "url": "https://www.nist.gov/artificial-intelligence/risk-management-framework",
-      "description": "U.S. government framework for managing risks in AI systems — useful for governance policy development.",
+      "description": "The definitive U.S. government framework for managing risks in AI systems — covers governance, bias, transparency, and accountability.",
+      "priority": 1
+    },
+    {
+      "category": "ethics-governance",
+      "title": "Microsoft Responsible AI Resources",
+      "url": "https://www.microsoft.com/en-us/ai/responsible-ai",
+      "description": "Practical framework and tools for deploying AI responsibly — fairness assessments, impact evaluations, and transparency guidelines.",
+      "priority": 2
+    },
+    {
+      "category": "ethics-governance",
+      "title": "OWASP Top 10 for LLM Applications",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "description": "Security risks specific to LLM-powered applications — prompt injection, data leakage, insecure output handling, and mitigation strategies.",
       "priority": 3
     },
     {
       "category": "ethics-governance",
-      "title": "Fairlearn — Fairness in Machine Learning",
+      "title": "Fairlearn — Fairness in AI Systems",
       "url": "https://fairlearn.org/",
-      "description": "Open-source toolkit for assessing and improving fairness of ML models, with tutorials and case studies.",
+      "description": "Open-source toolkit for assessing and mitigating unfairness in AI-assisted predictions — includes tutorials for disparate impact analysis.",
       "priority": 4
     },
     {
       "category": "tooling",
-      "title": "MLflow Documentation",
-      "url": "https://mlflow.org/docs/latest/index.html",
-      "description": "Open-source platform for the ML lifecycle — experiment tracking, model registry, and deployment.",
+      "title": "Weights & Biases — LLM Monitoring and Evaluation",
+      "url": "https://wandb.ai/site/llm-monitoring",
+      "description": "Platform for tracking, evaluating, and monitoring LLM-powered workflows — experiment tracking, prompt versioning, and output quality analysis.",
       "priority": 1
     },
     {
       "category": "tooling",
-      "title": "Snowflake ML and Data Science Documentation",
+      "title": "Snowflake Cortex AI and ML Platform",
       "url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview",
-      "description": "Overview of Snowflake's ML capabilities including Snowpark ML, model registry, and feature store.",
+      "description": "Snowflake's integrated AI/ML platform — Cortex AI functions, model registry, feature store, and LLM access directly in your data warehouse.",
       "priority": 2
     },
     {
       "category": "tooling",
-      "title": "Thoughtworks Technology Radar",
+      "title": "Thoughtworks Technology Radar — AI/ML Section",
       "url": "https://www.thoughtworks.com/radar",
-      "description": "Quarterly assessment of emerging tools and techniques — useful for staying current with the data/AI ecosystem.",
+      "description": "Quarterly assessment of emerging AI tools and techniques — helps evaluate which new AI coding assistants, LLM frameworks, and MLOps tools are worth adopting.",
       "priority": 3
     }
   ],
