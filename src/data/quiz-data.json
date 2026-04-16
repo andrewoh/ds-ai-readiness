@@ -1,0 +1,286 @@
+{
+  "categories": [
+    {
+      "id": "practical-usage",
+      "name": "Practical Usage",
+      "description": "How effectively you leverage AI tools in day-to-day data science work — from EDA to prompt engineering to knowing when AI helps vs. hinders."
+    },
+    {
+      "id": "ds-specific-ai",
+      "name": "Data Science-specific AI",
+      "description": "Your ability to critically evaluate AI-assisted outputs in core DS workflows — model evaluation, feature engineering, and data quality."
+    },
+    {
+      "id": "ethics-governance",
+      "name": "Ethics & Governance",
+      "description": "How well you navigate the ethical, privacy, and reliability challenges that come with using AI in professional data science."
+    },
+    {
+      "id": "tooling",
+      "name": "Tooling",
+      "description": "Your proficiency in selecting, integrating, and staying current with AI tools across the data science stack."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "category": "practical-usage",
+      "type": "scenario",
+      "scenario": "You're building a churn prediction model and decide to use an LLM to help with EDA. You prompt it with a sample of your dataset and ask it to identify key patterns and suggest features. The LLM returns a detailed analysis with 15 suggested features and confidence scores for each.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Add all 15 features to your model — the LLM analyzed the data thoroughly and the confidence scores look reasonable", "weight": 1 },
+        { "text": "Ignore the LLM output entirely and stick with your original feature set — you don't trust AI-generated suggestions for something this important", "weight": 1 },
+        { "text": "Pick the top 5 features by confidence score and run with those to save time", "weight": 2 },
+        { "text": "Review each suggestion against your domain knowledge, validate the promising ones against actual data distributions, and discard anything that doesn't hold up", "weight": 5 }
+      ]
+    },
+    {
+      "id": "q2",
+      "category": "practical-usage",
+      "type": "scenario",
+      "scenario": "Your team needs to categorize 50,000 customer support tickets into 8 predefined issue types. A colleague suggests using an LLM to classify them all in one batch. You have a labeled training set of 2,000 tickets from a previous manual effort.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Use the LLM to classify all 50,000 tickets — it's faster and LLMs are good at text classification", "weight": 2 },
+        { "text": "Train a traditional classifier on the 2,000 labeled examples and skip the LLM entirely", "weight": 3 },
+        { "text": "Run the LLM on a sample, compare its labels to your ground truth to measure accuracy, then decide whether the LLM, a fine-tuned model, or a traditional classifier is the best fit based on accuracy, cost, and latency", "weight": 5 },
+        { "text": "Have the team manually classify all 50,000 tickets to ensure quality", "weight": 1 }
+      ]
+    },
+    {
+      "id": "q3",
+      "category": "practical-usage",
+      "type": "scenario",
+      "scenario": "You're using an LLM to help write a complex SQL query that joins several tables for a revenue attribution analysis. Your first prompt produces a query that runs but returns numbers that seem too high. You suspect a join is creating duplicates.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Refine your prompt with specific details about the table relationships, grain of each table, and expected output — then validate the revised query against known totals", "weight": 5 },
+        { "text": "Try rephrasing the same prompt a few times to see if the LLM gives a different query", "weight": 1 },
+        { "text": "Add a DISTINCT to the SELECT and move on — that usually fixes duplicate issues", "weight": 1 },
+        { "text": "Scrap the LLM output and write the query yourself from scratch", "weight": 3 }
+      ]
+    },
+    {
+      "id": "q4",
+      "category": "ds-specific-ai",
+      "type": "scenario",
+      "scenario": "You've trained a gradient-boosted classifier and ask an AI assistant to help evaluate it. The assistant reports an AUC of 0.95, precision of 0.92, and recall of 0.89. It concludes the model is 'production-ready.' Your dataset has a 3% positive class rate.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Trust the metrics and deploy — 0.95 AUC is excellent by any standard", "weight": 1 },
+        { "text": "Ask the assistant to also calculate the F1 score before making a decision", "weight": 2 },
+        { "text": "Check whether the evaluation used stratified splits, inspect the confusion matrix at your operational threshold, and verify performance on the minority class specifically — high aggregate metrics on imbalanced data can be misleading", "weight": 5 },
+        { "text": "Retrain with class weights to handle the imbalance, then re-evaluate", "weight": 3 }
+      ]
+    },
+    {
+      "id": "q5",
+      "category": "ds-specific-ai",
+      "type": "scenario",
+      "scenario": "You're working on a customer lifetime value model and use an AI tool to suggest feature engineering ideas. It proposes creating interaction terms between 'days_since_last_purchase' and 'total_spend', a rolling 90-day purchase frequency, and a 'customer_segment' embedding from a pre-trained model.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Implement the interaction term and rolling frequency after checking they make business sense, but hold off on the embedding — you'd need to understand what it was trained on and whether it's appropriate for your population", "weight": 5 },
+        { "text": "Implement all three — the AI likely considered feature importance when suggesting them", "weight": 1 },
+        { "text": "Only use the rolling purchase frequency since it's the most interpretable and skip the others", "weight": 3 },
+        { "text": "Implement all three and let your model's feature selection process sort out what's useful", "weight": 2 }
+      ]
+    },
+    {
+      "id": "q6",
+      "category": "ds-specific-ai",
+      "type": "scenario",
+      "scenario": "You're cleaning a dataset of 2 million transaction records. An AI tool flags 12,000 rows as anomalies — including values it considers outliers, suspected duplicates, and rows with formatting inconsistencies. It recommends removing all flagged rows before modeling.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Remove all 12,000 rows as recommended — the AI tool is designed for data cleaning and 0.6% of data is an acceptable loss", "weight": 1 },
+        { "text": "Investigate the flagged rows by category: fix formatting issues, deduplicate with a defined matching rule, and analyze outliers to determine if they're genuine edge cases or data errors — document your decision for each group", "weight": 5 },
+        { "text": "Keep all the data and let your model handle the noise — removing rows risks losing signal", "weight": 2 },
+        { "text": "Remove the duplicates and formatting issues but keep the outliers, since extreme values can be informative", "weight": 4 }
+      ]
+    },
+    {
+      "id": "q7",
+      "category": "ethics-governance",
+      "type": "scenario",
+      "scenario": "You need to debug a failing data pipeline, and the error logs contain customer email addresses and partial account numbers. A colleague suggests pasting the logs into ChatGPT to help diagnose the issue faster.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Paste the logs as-is — the data is already in error logs so it's not considered sensitive", "weight": 0 },
+        { "text": "Redact or mask the PII fields first, then use the AI tool with only the sanitized technical content — and check your company's AI usage policy to confirm this is allowed", "weight": 5 },
+        { "text": "Use a company-approved AI tool that has a data processing agreement in place, but still remove the PII before submitting", "weight": 4 },
+        { "text": "Skip the AI tool and debug it manually — it's not worth the compliance risk", "weight": 3 }
+      ]
+    },
+    {
+      "id": "q8",
+      "category": "ethics-governance",
+      "type": "scenario",
+      "scenario": "You ask an AI assistant to research and summarize recent academic findings on the relationship between social media usage and mental health for a report to stakeholders. The assistant returns a well-structured summary citing 6 studies with specific statistics and author names.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Verify every citation exists and that the quoted statistics match the actual papers — then cross-reference the claims against your own literature review before including anything in the report", "weight": 5 },
+        { "text": "Spot-check 2-3 of the citations to see if they're real, and if they check out, trust the rest", "weight": 3 },
+        { "text": "Include the summary with a disclaimer that it was AI-assisted", "weight": 1 },
+        { "text": "Use the structure of the summary but replace all statistics with ones you find yourself", "weight": 4 }
+      ]
+    },
+    {
+      "id": "q9",
+      "category": "ethics-governance",
+      "type": "scenario",
+      "scenario": "You're building a credit risk model and use AI to help with feature selection. The AI recommends including ZIP code as a strong predictor. You know that ZIP code is highly correlated with race and income in your market, though it's not a legally protected attribute itself.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Include ZIP code — it's not a protected attribute and improves model performance", "weight": 1 },
+        { "text": "Exclude ZIP code entirely since it's a proxy for protected attributes", "weight": 3 },
+        { "text": "Include ZIP code but run a disparate impact analysis to measure whether the model's predictions differ significantly across demographic groups, and document the tradeoff between performance and fairness", "weight": 5 },
+        { "text": "Replace ZIP code with a broader geographic region that has less correlation with demographics", "weight": 4 }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "tooling",
+      "type": "scenario",
+      "scenario": "Your team needs to add an AI-powered component to your forecasting pipeline — specifically, using an LLM to generate natural-language summaries of forecast results for business users. You have access to several options: a commercial API, an open-source model you'd host yourself, and a managed service through your cloud provider.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Go with the commercial API — it's the fastest to integrate and the output quality is highest", "weight": 2 },
+        { "text": "Host the open-source model so you have full control over the data and can customize it", "weight": 3 },
+        { "text": "Evaluate all three on a representative sample of your forecast outputs — compare quality, latency, cost, and data residency requirements — then choose based on your specific constraints", "weight": 5 },
+        { "text": "Use the cloud provider's managed service since it's already in your infrastructure and simplifies compliance", "weight": 3 }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "tooling",
+      "type": "scenario",
+      "scenario": "Your team currently uses Jupyter notebooks with manual model tracking. A colleague proposes integrating an AI-powered experiment tracking tool that auto-logs parameters, metrics, and artifacts. The tool requires sending metadata to a third-party cloud service. Another option is an open-source tool you'd host internally.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Adopt the third-party tool immediately — the auto-logging features will save everyone time and it's used widely in the industry", "weight": 2 },
+        { "text": "Evaluate both tools against your requirements: what metadata leaves your environment, integration effort with your existing stack, team adoption cost, and long-term vendor lock-in — then pilot the better option with one project first", "weight": 5 },
+        { "text": "Stick with the current manual approach — adding new tools creates overhead and your team is used to the current workflow", "weight": 1 },
+        { "text": "Set up the open-source tool internally to keep all data in-house, even if it means more maintenance work", "weight": 4 }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "tooling",
+      "type": "scenario",
+      "scenario": "Several new AI coding assistants and data science tools have been released in the past quarter. Your manager asks you to recommend which ones the team should adopt. You've personally tried one and liked it, but haven't tested the others.",
+      "prompt": "What would you most likely do?",
+      "options": [
+        { "text": "Recommend the one you've tried since you have firsthand experience with it", "weight": 2 },
+        { "text": "Survey the team to see what people are already using informally, test the most promising tools on a representative task, and make a recommendation based on team fit, security review, and measurable productivity impact", "weight": 5 },
+        { "text": "Research reviews and benchmarks online for all the tools and compile a comparison matrix", "weight": 3 },
+        { "text": "Wait 6 months for the landscape to stabilize before making any recommendation", "weight": 1 }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "category": "practical-usage",
+      "title": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "description": "Strategies and tactics for getting better results from LLMs through effective prompt design.",
+      "priority": 1
+    },
+    {
+      "category": "practical-usage",
+      "title": "Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "description": "A practical introduction to ML fundamentals with hands-on exercises — useful for grounding AI-assisted workflows.",
+      "priority": 2
+    },
+    {
+      "category": "practical-usage",
+      "title": "Chip Huyen — Building LLM Applications for Production",
+      "url": "https://huyenchip.com/2023/04/11/llm-engineering.html",
+      "description": "Practical guidance on when and how to use LLMs effectively in production data workflows.",
+      "priority": 3
+    },
+    {
+      "category": "ds-specific-ai",
+      "title": "Scikit-learn Model Evaluation Guide",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "description": "Comprehensive reference for evaluation metrics, cross-validation strategies, and common pitfalls.",
+      "priority": 1
+    },
+    {
+      "category": "ds-specific-ai",
+      "title": "Feature Engineering for Machine Learning (Coursera)",
+      "url": "https://www.coursera.org/learn/feature-engineering",
+      "description": "Structured course on feature engineering techniques — helps contextualize AI-suggested features.",
+      "priority": 2
+    },
+    {
+      "category": "ds-specific-ai",
+      "title": "Snowflake Cortex ML Functions Documentation",
+      "url": "https://docs.snowflake.com/en/guides-overview-ml-functions",
+      "description": "Reference for Snowflake's built-in ML capabilities for anomaly detection, forecasting, and classification.",
+      "priority": 3
+    },
+    {
+      "category": "ds-specific-ai",
+      "title": "Practical Guide to Data Cleaning",
+      "url": "https://developers.google.com/machine-learning/data-prep",
+      "description": "Google's guide to data preparation and cleaning — helps evaluate AI-assisted data quality recommendations.",
+      "priority": 4
+    },
+    {
+      "category": "ethics-governance",
+      "title": "Microsoft Responsible AI Resources",
+      "url": "https://www.microsoft.com/en-us/ai/responsible-ai",
+      "description": "Framework and tools for developing AI systems responsibly, including fairness assessments and impact evaluations.",
+      "priority": 1
+    },
+    {
+      "category": "ethics-governance",
+      "title": "Google Responsible AI Practices",
+      "url": "https://ai.google/responsibility/responsible-ai-practices/",
+      "description": "Practical recommendations for designing and building AI systems with fairness, interpretability, and safety in mind.",
+      "priority": 2
+    },
+    {
+      "category": "ethics-governance",
+      "title": "NIST AI Risk Management Framework",
+      "url": "https://www.nist.gov/artificial-intelligence/risk-management-framework",
+      "description": "U.S. government framework for managing risks in AI systems — useful for governance policy development.",
+      "priority": 3
+    },
+    {
+      "category": "ethics-governance",
+      "title": "Fairlearn — Fairness in Machine Learning",
+      "url": "https://fairlearn.org/",
+      "description": "Open-source toolkit for assessing and improving fairness of ML models, with tutorials and case studies.",
+      "priority": 4
+    },
+    {
+      "category": "tooling",
+      "title": "MLflow Documentation",
+      "url": "https://mlflow.org/docs/latest/index.html",
+      "description": "Open-source platform for the ML lifecycle — experiment tracking, model registry, and deployment.",
+      "priority": 1
+    },
+    {
+      "category": "tooling",
+      "title": "Snowflake ML and Data Science Documentation",
+      "url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/overview",
+      "description": "Overview of Snowflake's ML capabilities including Snowpark ML, model registry, and feature store.",
+      "priority": 2
+    },
+    {
+      "category": "tooling",
+      "title": "Thoughtworks Technology Radar",
+      "url": "https://www.thoughtworks.com/radar",
+      "description": "Quarterly assessment of emerging tools and techniques — useful for staying current with the data/AI ecosystem.",
+      "priority": 3
+    }
+  ],
+  "thresholds": {
+    "strong": 75,
+    "developing": 50
+  }
+}
